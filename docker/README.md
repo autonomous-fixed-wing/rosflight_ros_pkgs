@@ -18,6 +18,8 @@ rosflight_ws
     └── <other_ros2_packages>
 ```
 
+It is recommended to build the PlotJuggler from source (see [instructions](https://github.com/PlotJuggler/plotjuggler-ros-plugins/tree/main?tab=readme-ov-file#how-to-compile-plotjuggler-from-source)), as the Ubuntu package may have the outdated version of it
+
 If you don't have the `build`, `install`, and `log` directories, don't worry about creating them.
 They will be created when we `colcon build` inside of the container.
 
@@ -40,7 +42,8 @@ docker compose -f src/rosflight_ros_pkgs/docker/compose.yaml up -d
 
 Start a session attached to the container:
 ```bash
-docker compose -f src/rosflight_ros_pkgs/docker/compose.yaml exec rosflight zsh
+xhost +local:docker
+docker compose -f src/rosflight_ros_pkgs/docker/compose.yaml exec rosflight /bin/bash
 ```
 
 Note that you can use the command to attach to the container any number of times.

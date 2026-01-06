@@ -5,7 +5,12 @@ services:
       context: ../../..
       dockerfile: src/rosflight_ros_pkgs/docker/Dockerfile
       args:
-        - ROS_DISTRO=humble
+        - ROS_DISTRO=jazzy
+        - USER=me
+        # TODO(dsh): use secrets
+        - USER_PASSWORD=me
+        - UID=1000
+        - GID=1000
 
     # Enable interactive shell
     stdin_open: true
